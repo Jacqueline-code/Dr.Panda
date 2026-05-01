@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pharmacy · Dr. Panda</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="pharmacy">
+<div class="bg-squares"></div>
+
+<nav class="nav"><div class="nav-inner">
+  <a href="patient_dashboard.html" class="nav-brand">
+    <img src="assets/panda.png" alt="Dr. Panda"><span class="nav-brand-name">Dr. Panda</span>
+  </a>
+  <div class="nav-links">
+    <a href="patient_dashboard.html" class="nav-link">Dashboard</a>
+    <a href="find_doctor.html" class="nav-link">Doctors</a>
+    <a href="pharmacy.html" class="nav-link active">Pharmacy</a>
+    <a href="patient_history.html" class="nav-link">History</a>
+    <a href="emergency.html" class="nav-link" style="color:var(--danger)">Emergency</a>
+  </div>
+  <div class="nav-actions">
+    <button class="nav-icon-btn" id="cart-toggle">
+      <span data-icon="cart"></span><span class="badge cart-count" style="display:none">0</span>
+    </button>
+    <div class="notif-wrap">
+      <button class="nav-icon-btn" id="notif-btn">
+        <span data-icon="bell"></span><span class="badge notif-count" style="display:none">0</span>
+      </button>
+      <div id="notif-panel"><div class="notif-header">Notifications</div></div>
+    </div>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</div></nav>
+<div class="nav-drawer">
+  <a href="patient_dashboard.html" class="nav-link">Dashboard</a>
+  <a href="find_doctor.html" class="nav-link">Doctors</a>
+  <a href="pharmacy.html" class="nav-link">Pharmacy</a>
+  <a href="patient_history.html" class="nav-link">History</a>
+  <a href="#" onclick="signOut()" class="nav-link" style="color:var(--text-muted)">Sign Out</a>
+</div>
+
+<div class="page-wrap">
+  <div class="container">
+    <div class="pharm-layout">
+
+      <!-- Left: shelves -->
+      <div>
+        <h2 class="section-title">Dispensary <span>Shelves</span></h2>
+        <p style="margin-bottom:20px">
+          Browse medications. Allergen conflicts are flagged automatically from your health profile.
+        </p>
+
+        <!-- Prescribed drugs — populated by JS from /php/prescriptions.php -->
+        <div id="rx-section"></div>
+
+        <!-- Drug shelves — populated by JS -->
+        <div id="shelves-container"></div>
+      </div>
+
+      <!-- Right: cart panel -->
+      <div>
+        <div class="cart-panel">
+          <h3 style="margin-bottom:16px;color:var(--navy)">Your Cart</h3>
+
+          <div id="cart-empty" style="text-align:center;padding:24px 0">
+            <img src="assets/panda.png" alt="" class="mascot-bob"
+                 style="width:48px;border-radius:50%;opacity:.45">
+            <p style="margin-top:8px;font-size:.875rem">Your cart is empty.</p>
+          </div>
+
+          <div id="cart-items"></div>
+          <div class="divider"></div>
+          <div class="cart-total-row"><span>Subtotal</span><span id="cart-subtotal">UGX 0</span></div>
+          <div class="cart-total-row"><span>Delivery</span><span>UGX 5,000</span></div>
+          <div class="cart-total-row grand"><span>Total</span><span id="cart-total">UGX 5,000</span></div>
+          <button class="btn btn-primary w-full" id="proceed-checkout"
+                  style="margin-top:16px;justify-content:center">
+            <span data-icon="arrow-right"></span> Proceed to Checkout
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Checkout modal -->
+<div class="overlay" id="checkout-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Checkout</h3>
+      <button class="modal-close" id="close-checkout"><span data-icon="x"></span></button>
+    </div>
+
+    <div class="checkout-steps">
+      <div class="cs-step active">1. Delivery</div>
+      <div class="cs-step">2. Payment</div>
+      <div class="cs-step">3. Confirm</div>
+    </div>
+
+    <!-- Panel 1: Delivery -->
+    <div class="checkout-panel active">
+      <div class="form-group mb" style="margin-bottom:12px">
+        <label class="form-label">Delivery Address</label>
+        <input class="form-input" placeholder="Street / Plot number, Area">
+      </div>
+      <div class="form-group mb" style="margin-bottom:12px">
+        <label class="form-label">District</label>
+        <select class="form-select">
+          <option>Kampala</option><option>Wakiso</option><option>Mukono</option>
+          <option>Entebbe</option><option>Jinja</option><option>Mbarara</option>
+        </select>
+      </div>
+      <div class="form-group mb" style="margin-bottom:20px">
+        <label class="form-label">Contact Phone</label>
+        <input class="form-input" placeholder="07XX XXX XXX">
+      </div>
+      <button class="btn btn-primary w-full" id="checkout-next-1" style="justify-content:center">
+        Next <span data-icon="arrow-right"></span>
+      </button>
+    </div>
+
+    <!-- Panel 2: Payment -->
+    <div class="checkout-panel">
+      <div class="payment-options">
+        <div class="pay-option selected" data-method="mtn">
+          <div class="pay-radio"></div>
+          <div class="stat-icon warn" style="width:36px;height:36px"><span data-icon="smartphone"></span></div>
+          <div style="flex:1"><strong>MTN Mobile Money</strong>
+            <div class="pay-sub open">
+              <div class="form-group"><label class="form-label">MTN Number</label>
+                <input class="form-input" placeholder="077X XXX XXX"></div>
+            </div>
+          </div>
+        </div>
+        <div class="pay-option" data-method="airtel">
+          <div class="pay-radio"></div>
+          <div class="stat-icon danger" style="width:36px;height:36px"><span data-icon="smartphone"></span></div>
+          <div style="flex:1"><strong>Airtel Money</strong>
+            <div class="pay-sub">
+              <div class="form-group"><label class="form-label">Airtel Number</label>
+                <input class="form-input" placeholder="075X XXX XXX"></div>
+            </div>
+          </div>
+        </div>
+        <div class="pay-option" data-method="bank">
+          <div class="pay-radio"></div>
+          <div class="stat-icon navy" style="width:36px;height:36px"><span data-icon="banknote"></span></div>
+          <div><strong>Bank Transfer</strong>
+            <div class="pay-sub"><small>Stanbic Bank · Dr. Panda Health Ltd · A/C: 9030012345678</small></div>
+          </div>
+        </div>
+        <div class="pay-option" data-method="nhis">
+          <div class="pay-radio"></div>
+          <div class="stat-icon success" style="width:36px;height:36px"><span data-icon="shield"></span></div>
+          <div><strong>NHIS / Insurance</strong><br><small>Present card at collection</small></div>
+        </div>
+      </div>
+      <button class="btn btn-primary w-full" id="checkout-next-2"
+              style="margin-top:16px;justify-content:center">
+        Review Order <span data-icon="arrow-right"></span>
+      </button>
+    </div>
+
+    <!-- Panel 3: Confirm -->
+    <div class="checkout-panel">
+      <div class="neo-card mb" style="margin-bottom:18px">
+        <div class="cart-total-row"><span>Payment</span><span id="order-payment-method">—</span></div>
+        <div class="cart-total-row"><span>Delivery</span><span>UGX 5,000</span></div>
+        <div class="cart-total-row grand"><span>Total</span><span id="order-summary-total">—</span></div>
+      </div>
+      <p style="font-size:.85rem;margin-bottom:18px;color:var(--text-muted)">
+        Prescription-only items require a valid prescription on collection.
+      </p>
+      <button class="btn btn-dark btn-lg w-full" id="checkout-confirm" style="justify-content:center">
+        <span data-icon="check"></span> Place Order
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<nav class="bottom-nav"><div class="bottom-nav-inner">
+  <a href="patient_dashboard.html" class="bn-item">
+    <div class="bn-icon-wrap"><span data-icon="home"></span></div><span>Home</span>
+  </a>
+  <a href="find_doctor.html" class="bn-item">
+    <div class="bn-icon-wrap"><span data-icon="search"></span></div><span>Doctors</span>
+  </a>
+  <a href="pharmacy.html" class="bn-item circle-active">
+    <div class="bn-icon-wrap"><span data-icon="pill"></span></div><span>Pharmacy</span>
+  </a>
+  <a href="patient_history.html" class="bn-item">
+    <div class="bn-icon-wrap"><span data-icon="file-text"></span></div><span>History</span>
+  </a>
+  <a href="emergency.html" class="bn-item" style="color:var(--danger)">
+    <div class="bn-icon-wrap"><span data-icon="siren"></span></div><span>SOS</span>
+  </a>
+</div></nav>
+
+<div id="toast-container"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

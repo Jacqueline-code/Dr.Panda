@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Setup Profile · Dr. Panda</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="onboarding">
+<div class="bg-squares"></div>
+
+<div class="page-wrap" style="padding-top:40px">
+  <div class="container" style="max-width:680px">
+
+    <div class="text-center mb">
+      <img src="assets/panda.png" alt="" class="mascot-float"
+           style="width:64px;border-radius:50%;margin-bottom:12px">
+      <h2>Set up your <span style="color:var(--mauve)">health profile</span></h2>
+      <p>This helps doctors serve you better and keeps you safe at the pharmacy.</p>
+    </div>
+
+    <!-- Stepper -->
+    <div class="stepper">
+      <div class="step-item active"><div class="step-dot">1</div><div class="step-label">Personal</div></div>
+      <div class="step-line"></div>
+      <div class="step-item"><div class="step-dot">2</div><div class="step-label">Medical</div></div>
+      <div class="step-line"></div>
+      <div class="step-item"><div class="step-dot">3</div><div class="step-label">Location</div></div>
+    </div>
+
+    <!-- Step 1 — Personal -->
+    <div class="glass-card wizard-step" data-step="1">
+      <h3 style="margin-bottom:20px">Personal Information</h3>
+      <div class="grid-2 gap">
+        <div class="form-group">
+          <label class="form-label">Date of Birth</label>
+          <input class="form-input" type="date" id="dob">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Gender</label>
+          <select class="form-select" id="gender">
+            <option value="">Select…</option>
+            <option>Female</option><option>Male</option>
+            <option>Other</option><option>Prefer not to say</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex" style="justify-content:flex-end;margin-top:24px">
+        <button class="btn btn-primary btn-next-step">
+          Continue <span data-icon="arrow-right"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 2 — Medical -->
+    <div class="glass-card wizard-step" data-step="2" style="display:none">
+      <h3 style="margin-bottom:20px">Medical Information</h3>
+
+      <div class="form-group mb">
+        <label class="form-label">Blood Group</label>
+        <select class="form-select" id="blood-group">
+          <option value="">Select…</option>
+          <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+          <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          Known Allergies
+          <span style="font-weight:400;text-transform:none;font-size:.8rem">
+            — tap all that apply
+          </span>
+        </label>
+        <div class="allergen-grid mt-sm">
+          <div class="allergen-group-title">Medications</div>
+          <span class="allergen-tag">Penicillin</span>
+          <span class="allergen-tag">Amoxicillin</span>
+          <span class="allergen-tag">Aspirin</span>
+          <span class="allergen-tag">Ibuprofen</span>
+          <span class="allergen-tag">NSAIDs</span>
+          <span class="allergen-tag">Sulfa Drugs</span>
+          <span class="allergen-tag">Codeine</span>
+          <span class="allergen-tag">Tetracycline</span>
+          <span class="allergen-tag">Salbutamol</span>
+
+          <div class="allergen-group-title">Foods</div>
+          <span class="allergen-tag">Peanuts</span>
+          <span class="allergen-tag">Tree Nuts</span>
+          <span class="allergen-tag">Shellfish</span>
+          <span class="allergen-tag">Fish</span>
+          <span class="allergen-tag">Milk / Dairy</span>
+          <span class="allergen-tag">Eggs</span>
+          <span class="allergen-tag">Gluten / Wheat</span>
+          <span class="allergen-tag">Soy</span>
+
+          <div class="allergen-group-title">Environmental</div>
+          <span class="allergen-tag">Dust Mites</span>
+          <span class="allergen-tag">Pollen</span>
+          <span class="allergen-tag">Pet Dander</span>
+          <span class="allergen-tag">Latex</span>
+          <span class="allergen-tag">Insect Stings</span>
+          <span class="allergen-tag">Mould</span>
+        </div>
+      </div>
+
+      <div class="flex gap" style="justify-content:space-between;margin-top:24px">
+        <button class="btn btn-ghost btn-prev-step">
+          <span data-icon="arrow-left"></span> Back
+        </button>
+        <button class="btn btn-primary btn-next-step">
+          Continue <span data-icon="arrow-right"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 3 — Location -->
+    <div class="glass-card wizard-step" data-step="3" style="display:none">
+      <h3 style="margin-bottom:20px">Location</h3>
+
+      <div class="form-group mb">
+        <label class="form-label">District</label>
+        <select class="form-select" id="district">
+          <option value="">Select district…</option>
+          <option>Kampala</option><option>Wakiso</option><option>Mukono</option>
+          <option>Entebbe</option><option>Jinja</option><option>Mbarara</option>
+          <option>Gulu</option><option>Lira</option><option>Kabale</option>
+          <option>Masaka</option><option>Fort Portal</option><option>Soroti</option>
+        </select>
+      </div>
+
+      <div class="form-group mb">
+        <label class="form-label">Preferred Clinic / Hospital <span style="font-weight:400;text-transform:none;font-size:.8rem">(optional)</span></label>
+        <input class="form-input" placeholder="e.g. Mulago National Referral Hospital">
+      </div>
+
+      <div class="flex gap" style="justify-content:space-between;margin-top:24px">
+        <button class="btn btn-ghost btn-prev-step">
+          <span data-icon="arrow-left"></span> Back
+        </button>
+        <button class="btn btn-dark btn-lg" id="finish-onboarding">
+          <span data-icon="check"></span> Complete Profile
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

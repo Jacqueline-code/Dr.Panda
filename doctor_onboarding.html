@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doctor Profile Setup · Dr. Panda</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="doctor-onboarding">
+<div class="bg-squares"></div>
+
+<div class="page-wrap" style="padding-top:40px">
+  <div class="container" style="max-width:680px">
+
+    <div class="text-center mb">
+      <img src="assets/panda.png" alt="" class="mascot-float"
+           style="width:64px;border-radius:50%;margin-bottom:12px">
+      <h2>Set up your <span style="color:var(--mauve)">doctor profile</span></h2>
+      <p>Patients will see this when searching for a doctor to book.</p>
+    </div>
+
+    <!-- Stepper -->
+    <div class="stepper">
+      <div class="step-item active"><div class="step-dot">1</div><div class="step-label">Professional</div></div>
+      <div class="step-line"></div>
+      <div class="step-item"><div class="step-dot">2</div><div class="step-label">Availability</div></div>
+      <div class="step-line"></div>
+      <div class="step-item"><div class="step-dot">3</div><div class="step-label">Clinic</div></div>
+    </div>
+
+    <!-- Step 1 — Professional -->
+    <div class="glass-card wizard-step" data-step="1">
+      <h3 style="margin-bottom:20px">Professional Details</h3>
+
+      <div class="form-group mb">
+        <label class="form-label">Specialisation</label>
+        <select class="form-select" id="doc-spec">
+          <option value="">Select your specialisation…</option>
+          <option>General Practitioner</option>
+          <option>Cardiologist</option><option>Paediatrician</option>
+          <option>Dermatologist</option><option>Obstetrician &amp; Gynaecologist</option>
+          <option>Psychiatrist</option><option>Orthopaedic Surgeon</option>
+          <option>Ophthalmologist</option><option>Endocrinologist</option>
+          <option>Neurologist</option><option>General Surgeon</option>
+          <option>Urologist</option><option>ENT Specialist</option>
+          <option>Oncologist</option><option>Radiologist</option>
+        </select>
+      </div>
+
+      <div class="form-group mb">
+        <label class="form-label">Qualifications</label>
+        <input class="form-input" id="doc-qual"
+               placeholder="e.g. MBChB (Makerere), MMed Internal Medicine">
+      </div>
+
+      <div class="form-group mb">
+        <label class="form-label">Years of Experience</label>
+        <select class="form-select" id="doc-exp">
+          <option value="">Select…</option>
+          <option>Less than 2 years</option><option>2 – 5 years</option>
+          <option>6 – 10 years</option><option>11 – 15 years</option>
+          <option>More than 15 years</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Short Bio <span style="font-weight:400;text-transform:none;font-size:.8rem">(shown to patients)</span></label>
+        <textarea class="form-textarea" id="doc-bio" style="min-height:80px"
+                  placeholder="Describe your focus, patient care approach, and any special interests…"></textarea>
+      </div>
+
+      <div class="flex" style="justify-content:flex-end;margin-top:24px">
+        <button class="btn btn-primary btn-next-step">
+          Continue <span data-icon="arrow-right"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 2 — Availability & Fees -->
+    <div class="glass-card wizard-step" data-step="2" style="display:none">
+      <h3 style="margin-bottom:20px">Availability &amp; Fees</h3>
+
+      <div class="form-group mb">
+        <label class="form-label">Consultation Fee (UGX)</label>
+        <input class="form-input" id="doc-fee" type="number"
+               placeholder="e.g. 35000" min="0">
+        <small style="margin-top:4px;display:block">
+          Standard GP rate: UGX 35,000. Specialists: UGX 50,000–100,000.
+        </small>
+      </div>
+
+      <div class="form-group mb">
+        <label class="form-label">Working Days — tap to select</label>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">
+          <span class="allergen-tag day-tag" data-day="Mon">Monday</span>
+          <span class="allergen-tag day-tag" data-day="Tue">Tuesday</span>
+          <span class="allergen-tag day-tag" data-day="Wed">Wednesday</span>
+          <span class="allergen-tag day-tag" data-day="Thu">Thursday</span>
+          <span class="allergen-tag day-tag" data-day="Fri">Friday</span>
+          <span class="allergen-tag day-tag" data-day="Sat">Saturday</span>
+        </div>
+      </div>
+
+      <div class="grid-2 mb">
+        <div class="form-group">
+          <label class="form-label">Start Time</label>
+          <select class="form-select" id="doc-start">
+            <option>07:00</option><option>08:00</option>
+            <option selected>09:00</option><option>10:00</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">End Time</label>
+          <select class="form-select" id="doc-end">
+            <option>14:00</option><option>15:00</option>
+            <option>16:00</option><option selected>17:00</option>
+            <option>18:00</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Accepted Payments — tap to select</label>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">
+          <span class="allergen-tag pay-tag selected" data-pay="Clinic">Pay at Clinic</span>
+          <span class="allergen-tag pay-tag" data-pay="MTN">MTN Mobile Money</span>
+          <span class="allergen-tag pay-tag" data-pay="Airtel">Airtel Money</span>
+          <span class="allergen-tag pay-tag" data-pay="Bank">Bank Transfer</span>
+          <span class="allergen-tag pay-tag" data-pay="NHIS">NHIS Insurance</span>
+        </div>
+      </div>
+
+      <div class="flex gap" style="justify-content:space-between;margin-top:24px">
+        <button class="btn btn-ghost btn-prev-step">
+          <span data-icon="arrow-left"></span> Back
+        </button>
+        <button class="btn btn-primary btn-next-step">
+          Continue <span data-icon="arrow-right"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 3 — Clinic -->
+    <div class="glass-card wizard-step" data-step="3" style="display:none">
+      <h3 style="margin-bottom:20px">Clinic &amp; Location</h3>
+
+      <div class="form-group mb">
+        <label class="form-label">Clinic / Hospital Name</label>
+        <input class="form-input" id="doc-clinic"
+               placeholder="e.g. Mulago National Referral Hospital">
+      </div>
+
+      <div class="form-group mb">
+        <label class="form-label">District</label>
+        <select class="form-select" id="doc-district">
+          <option value="">Select district…</option>
+          <option>Kampala</option><option>Wakiso</option><option>Mukono</option>
+          <option>Entebbe</option><option>Jinja</option><option>Mbarara</option>
+          <option>Gulu</option><option>Lira</option><option>Kabale</option>
+          <option>Masaka</option><option>Fort Portal</option><option>Soroti</option>
+        </select>
+      </div>
+
+      <div class="form-group mb">
+        <label class="form-label">Physical Address</label>
+        <input class="form-input" id="doc-address"
+               placeholder="e.g. Plot 14, Bombo Road, Kampala">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Languages Spoken — tap to select</label>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">
+          <span class="allergen-tag lang-tag selected" data-lang="English">English</span>
+          <span class="allergen-tag lang-tag" data-lang="Luganda">Luganda</span>
+          <span class="allergen-tag lang-tag" data-lang="Swahili">Swahili</span>
+          <span class="allergen-tag lang-tag" data-lang="Acholi">Acholi</span>
+          <span class="allergen-tag lang-tag" data-lang="Runyankore">Runyankore</span>
+          <span class="allergen-tag lang-tag" data-lang="Lusoga">Lusoga</span>
+        </div>
+      </div>
+
+      <div class="flex gap" style="justify-content:space-between;margin-top:24px">
+        <button class="btn btn-ghost btn-prev-step">
+          <span data-icon="arrow-left"></span> Back
+        </button>
+        <button class="btn btn-dark btn-lg" id="finish-doctor-onboarding">
+          <span data-icon="check"></span> Complete Profile
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
